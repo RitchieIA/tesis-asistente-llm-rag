@@ -1,0 +1,28 @@
+codigo,descripcion,categoria,tipo,mp,canales,bahias_disco,puertos_poe,presupuesto_poe_w,poe_w,capacidad_tb,precio_usd
+DS-2CD1123G2-LIU,Cámara IP domo 2 MP Smart Hybrid Light 2.8 mm,camara,domo,2,,,,,6,,55
+DS-2CD1023G2-LIU,Cámara IP bala 2 MP Smart Hybrid Light 4 mm IP67,camara,bala,2,,,,,6,,55
+DS-2CD1143G2-LIU,Cámara IP domo 4 MP Smart Hybrid Light 2.8 mm,camara,domo,4,,,,,7,,75
+DS-2CD1043G2-LIU,Cámara IP bala 4 MP Smart Hybrid Light 4 mm IP67,camara,bala,4,,,,,7,,75
+DS-2CD2047G2-LU,Cámara IP bala 4 MP ColorVu (color de noche) IP67,camara,bala_color,4,,,,,8,,140
+DS-2CD2T87G2-L,Cámara IP bala 8 MP ColorVu largo alcance IP67,camara,bala_color,8,,,,,10,,210
+DS-2DE4425IW-DE,Cámara PTZ IP 4 MP 25x IR 100 m,camara,ptz,4,,,,,20,,520
+iDS-2CD7A46G0-P-IZHS,Cámara ANPR 4 MP lectura de placas varifocal,camara,anpr,4,,,,,15,,1400
+DS-7604NXI-K1-4P,NVR 4 canales 4 puertos PoE 1 bahía,nvr,nvr_poe,,4,1,4,50,,,120
+DS-7608NXI-K2-8P,NVR 8 canales 8 puertos PoE 2 bahías,nvr,nvr_poe,,8,2,8,80,,,230
+DS-7616NXI-K2-16P,NVR 16 canales 16 puertos PoE 2 bahías,nvr,nvr_poe,,16,2,16,160,,,420
+DS-7716NXI-K4,NVR 16 canales 4 bahías AcuSense,nvr,nvr,,16,4,,,,,415
+DS-7732NXI-K4,NVR 32 canales 4 bahías AcuSense,nvr,nvr,,32,4,,,,,620
+WD23PURZ,Disco duro WD Purple 2 TB videovigilancia,disco,disco,,,,,,,2,75
+WD43PURZ,Disco duro WD Purple 4 TB videovigilancia,disco,disco,,,,,,,4,110
+WD85PURZ,Disco duro WD Purple 8 TB videovigilancia,disco,disco,,,,,,,8,210
+DS-3E0106P-E-M,Switch 4 puertos PoE 60 W + 2 uplink,switch,switch_poe,,,,4,60,,,45
+DS-3E0510P-E-M,Switch 8 puertos PoE 110 W + 2 uplink,switch,switch_poe,,,,8,110,,,95
+DS-3E1518P-SI,Switch 16 puertos PoE 230 W gestionable,switch,switch_poe,,,,16,230,,,260
+UPS-1KVA,UPS interactivo 1 kVA,ups,ups,,,,,,,,110
+UPS-2KVA,UPS online 2 kVA,ups,ups,,,,,,,,240
+DS-3WF0AC-2NT,Kit puente inalámbrico 5 GHz 1 km (par),red,enlace,,,,,,,,70
+CABLE-UTP6-EXT,Cable UTP Cat6 exterior caja 305 m,material,cable,,,,,,,,120
+KIT-PUNTO,Kit por punto: caja de paso + conectores RJ45 + tubería,material,kit_punto,,,,,,,,12
+GAB-9U,Gabinete de pared 9U con bandeja,material,gabinete,,,,,,,,110
+POSTE-6M,Poste metálico 6 m con brazo y base,material,poste,,,,,,,,180
+MON-24,Monitor 24 pulgadas Full HD,accesorio,monitor,,,,,,,,130
