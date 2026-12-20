@@ -1,0 +1,350 @@
+[
+  {
+    "id": "E01",
+    "fecha": "2024-03",
+    "tipo_cliente": "bodega",
+    "requerimiento": "Bodega en Urubamba. Necesito 4 cámaras: 2 cámaras interiores en caja y almacén y 2 cámaras exteriores en la puerta. Grabación de 15 días. Distancia promedio 20 metros.",
+    "items": [
+      {
+        "codigo": "DS-2CD1143G2-LIU",
+        "cantidad": 2
+      },
+      {
+        "codigo": "DS-2CD1043G2-LIU",
+        "cantidad": 2
+      },
+      {
+        "codigo": "DS-7604NXI-K1-4P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD23PURZ",
+        "cantidad": 1
+      },
+      {
+        "codigo": "UPS-1KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 1
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 4
+      }
+    ],
+    "monto_total_usd": 1150.0
+  },
+  {
+    "id": "E02",
+    "fecha": "2024-07",
+    "tipo_cliente": "grifo",
+    "requerimiento": "Grifo en la carretera Urubamba-Ollantaytambo. 6 cámaras exteriores con color de noche en islas de despacho, 1 cámara de lectura de placas en el ingreso y 2 cámaras interiores en oficina y caja. Grabación 30 días. Incluye monitor.",
+    "items": [
+      {
+        "codigo": "DS-2CD2047G2-LU",
+        "cantidad": 6
+      },
+      {
+        "codigo": "iDS-2CD7A46G0-P-IZHS",
+        "cantidad": 1
+      },
+      {
+        "codigo": "DS-2CD1143G2-LIU",
+        "cantidad": 2
+      },
+      {
+        "codigo": "DS-7616NXI-K2-16P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD43PURZ",
+        "cantidad": 2
+      },
+      {
+        "codigo": "UPS-2KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 1
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 9
+      },
+      {
+        "codigo": "GAB-9U",
+        "cantidad": 1
+      },
+      {
+        "codigo": "MON-24",
+        "cantidad": 1
+      }
+    ],
+    "monto_total_usd": 4740.0
+  },
+  {
+    "id": "E03",
+    "fecha": "2025-02",
+    "tipo_cliente": "hotel",
+    "requerimiento": "Hotel boutique en el Valle Sagrado. 8 cámaras interiores en pasillos y recepción, 4 cámaras exteriores en jardín y estacionamiento. Retención de 20 días. Distancia promedio 40 metros. Monitor en recepción.",
+    "items": [
+      {
+        "codigo": "DS-2CD1143G2-LIU",
+        "cantidad": 8
+      },
+      {
+        "codigo": "DS-2CD1043G2-LIU",
+        "cantidad": 4
+      },
+      {
+        "codigo": "DS-7616NXI-K2-16P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD43PURZ",
+        "cantidad": 2
+      },
+      {
+        "codigo": "UPS-2KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 2
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 12
+      },
+      {
+        "codigo": "GAB-9U",
+        "cantidad": 1
+      },
+      {
+        "codigo": "MON-24",
+        "cantidad": 1
+      }
+    ],
+    "monto_total_usd": 3400.0
+  },
+  {
+    "id": "E04",
+    "fecha": "2025-05",
+    "tipo_cliente": "municipalidad",
+    "requerimiento": "Municipalidad distrital: vigilancia de plaza principal con 2 cámaras PTZ y 6 cámaras exteriores en calles de acceso, 2 postes nuevos. Las cámaras están a 120 metros del centro de monitoreo. Grabación de 30 días.",
+    "items": [
+      {
+        "codigo": "DS-2DE4425IW-DE",
+        "cantidad": 2
+      },
+      {
+        "codigo": "DS-2CD2047G2-LU",
+        "cantidad": 6
+      },
+      {
+        "codigo": "DS-7716NXI-K4",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD43PURZ",
+        "cantidad": 3
+      },
+      {
+        "codigo": "DS-3E0510P-E-M",
+        "cantidad": 1
+      },
+      {
+        "codigo": "UPS-2KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 3
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 8
+      },
+      {
+        "codigo": "GAB-9U",
+        "cantidad": 1
+      },
+      {
+        "codigo": "POSTE-6M",
+        "cantidad": 2
+      }
+    ],
+    "monto_total_usd": 5400.0
+  },
+  {
+    "id": "E05",
+    "fecha": "2025-09",
+    "tipo_cliente": "colegio",
+    "requerimiento": "Colegio en Calca. 10 cámaras interiores en aulas y pasillos y 6 cámaras exteriores en patio y puerta. 15 días de grabación. Distancia promedio 35 metros.",
+    "items": [
+      {
+        "codigo": "DS-2CD1123G2-LIU",
+        "cantidad": 10
+      },
+      {
+        "codigo": "DS-2CD1043G2-LIU",
+        "cantidad": 6
+      },
+      {
+        "codigo": "DS-7616NXI-K2-16P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD43PURZ",
+        "cantidad": 1
+      },
+      {
+        "codigo": "UPS-2KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 2
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 16
+      },
+      {
+        "codigo": "GAB-9U",
+        "cantidad": 1
+      }
+    ],
+    "monto_total_usd": 3290.0
+  },
+  {
+    "id": "E06",
+    "fecha": "2025-11",
+    "tipo_cliente": "fundo",
+    "requerimiento": "Fundo agrícola en Maras: 3 cámaras exteriores en el corral y almacén con color de noche, el punto está alejado y necesita enlace inalámbrico. 1 poste. Grabación 20 días.",
+    "items": [
+      {
+        "codigo": "DS-2CD2047G2-LU",
+        "cantidad": 3
+      },
+      {
+        "codigo": "DS-7604NXI-K1-4P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD43PURZ",
+        "cantidad": 1
+      },
+      {
+        "codigo": "DS-3WF0AC-2NT",
+        "cantidad": 1
+      },
+      {
+        "codigo": "POSTE-6M",
+        "cantidad": 1
+      },
+      {
+        "codigo": "UPS-1KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 1
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 3
+      }
+    ],
+    "monto_total_usd": 1680.0
+  },
+  {
+    "id": "E07",
+    "fecha": "2026-02",
+    "tipo_cliente": "tienda",
+    "requerimiento": "Tienda de abarrotes: 3 cámaras interiores y 1 cámara exterior en la puerta. 10 días de grabación. Sin UPS.",
+    "items": [
+      {
+        "codigo": "DS-2CD1123G2-LIU",
+        "cantidad": 3
+      },
+      {
+        "codigo": "DS-2CD1023G2-LIU",
+        "cantidad": 1
+      },
+      {
+        "codigo": "DS-7604NXI-K1-4P",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD23PURZ",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 1
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 4
+      }
+    ],
+    "monto_total_usd": 920.0
+  },
+  {
+    "id": "E08",
+    "fecha": "2026-05",
+    "tipo_cliente": "condominio",
+    "requerimiento": "Condominio residencial: 20 cámaras exteriores en perímetro y áreas comunes, 4 cámaras interiores en lobby, 1 cámara de lectura de placas en la garita. Distancia promedio 100 metros. Retención 30 días, monitor en garita.",
+    "items": [
+      {
+        "codigo": "DS-2CD1043G2-LIU",
+        "cantidad": 20
+      },
+      {
+        "codigo": "DS-2CD1143G2-LIU",
+        "cantidad": 4
+      },
+      {
+        "codigo": "iDS-2CD7A46G0-P-IZHS",
+        "cantidad": 1
+      },
+      {
+        "codigo": "DS-7732NXI-K4",
+        "cantidad": 1
+      },
+      {
+        "codigo": "WD85PURZ",
+        "cantidad": 2
+      },
+      {
+        "codigo": "DS-3E1518P-SI",
+        "cantidad": 2
+      },
+      {
+        "codigo": "UPS-2KVA",
+        "cantidad": 1
+      },
+      {
+        "codigo": "CABLE-UTP6-EXT",
+        "cantidad": 9
+      },
+      {
+        "codigo": "KIT-PUNTO",
+        "cantidad": 25
+      },
+      {
+        "codigo": "GAB-9U",
+        "cantidad": 1
+      },
+      {
+        "codigo": "MON-24",
+        "cantidad": 1
+      }
+    ],
+    "monto_total_usd": 8770.0
+  }
+]
