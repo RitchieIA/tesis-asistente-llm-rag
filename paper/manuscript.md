@@ -1,37 +1,39 @@
 ---
 title: "Grounding Large Language Models in Company Knowledge, Deterministic Tools and Design Rules to Generate Video Surveillance Proposals: A Design Science Study in a Small Security Integrator"
-lang: en-GB
+lang: en-US
 ---
 
 ::: {custom-style="Author List"}
-Richar Quispe Curampa^1\*^, Luis Antonio Bravo Roldan^1^ [PENDING: confirm co-authorship and author order with the advisor]
+Richar Quispe Curampa^1\*^, Luis Antonio Bravo Roldan^1^
 :::
 
-^1^Graduate School, Faculty of Systems Engineering and Informatics, Universidad Nacional Mayor de San Marcos, Lima, Peru
+^1^Graduate Unit, Faculty of Systems Engineering and Informatics, Universidad Nacional Mayor de San Marcos, Lima, Peru
 
 \* **Correspondence:**\
 Richar Quispe Curampa\
-[PENDING: institutional e-mail]
+richar.quispec@unmsm.edu.pe
 
 ::: {custom-style="Author List"}
 Keywords: large language models, retrieval-augmented generation, tool use, neuro-symbolic validation, quotation, bill of materials, video surveillance, design science research
 :::
 
+**Number of words:** 3,410 (main text, excluding abstract, section titles, captions, statements and references). **Number of figures:** 1. **Number of tables:** 4.
+
 ::: {custom-style="Author List"}
 Abstract
 :::
 
-Small and medium-sized integrators of electronic security systems prepare every technical-economic proposal by hand: a specialist interprets the client's request, selects cameras and recorders, computes storage, bandwidth and Power-over-Ethernet (PoE) budgets, builds the bill of materials (BOM) and prices it with local labour and supplier costs. The process is slow, depends on very few experts and is prone to omissions. Vendor design tools start from a floor plan and a single catalogue, leaving the interpretation of a natural-language request and the production of a complete, locally priced proposal unsolved. Large language models (LLMs) can write such documents, but they are known to miscalculate prices and violate configuration constraints. Following Design Science Research, we designed an assistant that separates four concerns: an LLM that parses the requirement and drafts the design, a retrieval-augmented generation (RAG) layer over the integrator's own catalogue, datasheets, more than thirty past proposals (2022–2026) and dated price lists, deterministic tools that perform every calculation, and a rule validator that rejects incompatible configurations and feeds violations back to the LLM. The artifact is evaluated in a Hikvision integrator in Cusco, Peru, against the manual process and against two ablated configurations (LLM only; LLM with RAG but without tools and rules), using proposal completeness, preparation time, item-level precision, recall and F1 of the BOM, mean absolute percentage error (MAPE) of the quoted amount, and user acceptance measured with the Technology Acceptance Model. [PENDING: one or two sentences with the main quantitative results once the baseline and the experiment are completed.] [PENDING: concluding sentence on whether the hypotheses were supported.] The study contributes an evaluation protocol for quotation assistants that can be reused in other technical sales domains and evidence on grounding LLMs for small firms in an emerging economy.
+**Introduction:** Small security integrators prepare every technical-economic proposal for a video surveillance system by hand. A specialist interprets the client's request, selects cameras and recorders, sizes storage, bandwidth and Power-over-Ethernet, builds the bill of materials and prices it with local costs. The process is slow, depends on very few experts and is prone to omissions. Vendor design tools start from a floor plan and a single catalog, and large language models are known to miscalculate prices and violate configuration constraints. **Methods:** Following Design Science Research, we designed an assistant that separates four concerns: a language model that parses the requirement and drafts the design; retrieval-augmented generation over the integrator's catalog, datasheets, more than thirty past proposals (2022–2026) and dated price lists; deterministic tools that perform every calculation; and a rule validator that rejects incompatible configurations and returns violations to the model. The assistant is evaluated in a Hikvision integrator in Cusco, Peru, against the manual process and two ablated configurations (language model only; language model with retrieval but without tools and rules). Outcomes are completeness, preparation time, item-level precision, recall and F1 of the bill of materials, mean absolute percentage error of the quoted amount, and user acceptance under the Technology Acceptance Model. **Results:** [PENDING: main quantitative results once the baseline and the experiment are completed.] **Discussion:** [PENDING: whether the hypotheses were supported.] The study contributes an evaluation protocol for quotation assistants that can be reused in other technical sales domains, and evidence on grounding language models for small firms in an emerging economy.
 
 # Introduction
 
 Video surveillance over Internet Protocol (IP) is one of the most demanded technology services among households, shops, hotels, public institutions and companies in Peru and in Latin America in general. An IP system combines cameras, network video recorders (NVRs), hard disks, PoE switches, structured cabling and video management software, and each project must combine these components in a technically compatible way and at a competitive price. Before an integrator wins a project it must deliver a technical-economic proposal: a document that describes the solution, lists the equipment and materials, justifies storage and network sizing, and quotes the total amount.
 
-In small integrators this proposal is prepared manually. A specialist interprets the client's request, often a short message or the notes of a site visit; chooses the camera type for each point according to its purpose; computes storage, bandwidth and the PoE budget; writes the bill of materials (BOM); and prices it with supplier lists that change every year and with local labour and cabling costs. In the integrator studied here, a Hikvision partner located in the Sacred Valley of Cusco, a review of the proposals issued between 2022 and 2026 shows how much the outcome depends on expert judgement. For the same request from a petrol station, the specialist prepared a basic alternative that used a motorised varifocal camera to view licence plates and an advanced alternative in which a single automatic number-plate recognition (ANPR) camera accounted for 41% of the project value. Field work also shows the cost of incomplete proposals: systems installed without enough PoE capacity, surge protection or certified materials fail soon after installation.
+In small integrators this proposal is prepared manually. A specialist interprets the client's request, often a short message or the notes of a site visit; chooses the camera type for each point according to its purpose; computes storage, bandwidth and the PoE budget; writes the bill of materials (BOM); and prices it with supplier lists that change every year and with local labor and cabling costs. In the integrator studied here, a Hikvision partner located in the Sacred Valley of Cusco, a review of the proposals issued between 2022 and 2026 shows how much the outcome depends on expert judgment. For the same request from a petrol station, the specialist prepared a basic alternative that used a motorized varifocal camera to view license plates and an advanced alternative in which a single automatic number-plate recognition (ANPR) camera accounted for 41% of the project value. Field work also shows the cost of incomplete proposals: systems installed without enough PoE capacity, surge protection or certified materials fail soon after installation.
 
-Manufacturers have started to offer design tools. In 2026 Hikvision released a designer within its partner platform that turns a floor plan into a virtual site, lets the user place the brand's cameras and produces a quotation (Hikvision, 2026). Such tools, however, start from a plan that already exists, are limited to one catalogue and do not include the integrator's local labour, cabling, margins or its own design rules. The step before (interpreting a request written in natural language) and the step after (producing a complete and verifiable proposal) remain manual.
+Manufacturers have started to offer design tools. In 2026 Hikvision released a designer within its partner platform that turns a floor plan into a virtual site, lets the user place the brand's cameras and produces a quotation (Hikvision, 2026). Such tools, however, start from a plan that already exists, are limited to one catalog and do not include the integrator's local labor, cabling, margins or its own design rules. The step before (interpreting a request written in natural language) and the step after (producing a complete and verifiable proposal) remain manual.
 
-Large language models (LLMs) can generate technical and commercial documents, and retrieval-augmented generation (RAG) lets them answer from an organisation's own documents (Lewis et al., 2020; Gao et al., 2023). RAG over historical documents has been used to generate tender documents (Zhao and Li, 2024), and multi-agent LLM assistants have been used to support B2B quoting (Liu and Du, 2026). At the same time, general-purpose LLMs make significant errors in cost estimation when they lack domain knowledge (Wu et al., 2025), and LLM-only product configurators fail syntactic, semantic and manufacturability requirements unless a rule engine constrains their output (Valerio et al., 2026). These two lines of work suggest a design in which the LLM is responsible for language and judgement, the company's documents provide the knowledge, and calculations and compatibility checks are delegated to deterministic code. To our knowledge, no study has built and evaluated such an assistant for video surveillance proposals, nor for small security integrators in Peru.
+Large language models (LLMs) can generate technical and commercial documents, and retrieval-augmented generation (RAG) lets them answer from an organization's own documents (Lewis et al., 2020; Gao et al., 2023). RAG over historical documents has been used to generate tender documents (Zhao and Li, 2024), and multi-agent LLM assistants have been used to support B2B quoting (Liu and Du, 2026). At the same time, general-purpose LLMs make significant errors in cost estimation when they lack domain knowledge (Wu et al., 2025), and LLM-only product configurators fail syntactic, semantic and manufacturability requirements unless a rule engine constrains their output (Valerio et al., 2026). These two lines of work suggest a design in which the LLM is responsible for language and judgment, the company's documents provide the knowledge, and calculations and compatibility checks are delegated to deterministic code. To our knowledge, no study has built and evaluated such an assistant for video surveillance proposals, nor for small security integrators in Peru.
 
 This article reports the design and evaluation of that assistant following the Design Science Research Methodology (Peffers et al., 2007). We ask: (RQ1) what architecture, combining an LLM, RAG, calculation tools and compatibility rules, can produce complete technical-economic proposals from a client's requirement; (RQ2) to what extent does the assistant reduce preparation time compared with the manual process; (RQ3) how accurate is the generated BOM compared with the specialist's, and does retrieval improve it; (RQ4) how large is the error of the quoted amount compared with the approved proposal; and (RQ5) how do technical and commercial staff accept the assistant. The contributions are (i) an artifact whose architecture separates neural and symbolic responsibilities for quotation in a domain not studied before; (ii) a reproducible evaluation protocol that combines time, item-level F1, MAPE and the Technology Acceptance Model (TAM); and (iii) empirical evidence from a small firm in an emerging economy, a setting under-represented in the literature on generative AI adoption.
 
@@ -39,11 +41,11 @@ This article reports the design and evaluation of that assistant following the D
 
 ## LLMs for quotations and proposals
 
-Liu and Du (2026) built LoMASA, a local multi-agent sales assistant for B2B quoting in which a 35-billion-parameter model makes each decision and estimates its confidence, and a second model drafts replies under uncertainty. All prices, margins and options are computed by code rather than by the LLM. In 500 simulated episodes with 1,512 decisions, the salesperson had to decide only 19.5% of cases, 38% were resolved automatically with an accuracy of 0.894, matching a rule-based baseline, and minimum-margin violations fell from 4.53% to 2.61%. Zhao and Li (2024) proposed a framework that retrieves similar historical tender templates, fills their fields with interactive agents and queries a procurement knowledge base built with GraphRAG; on 1,406 medical-sector tender documents it scored 77.74 against 12.55 for the LLM without the framework. Both studies support reusing the organisation's historical documents and keeping arithmetic out of the LLM.
+Liu and Du (2026) built LoMASA, a local multi-agent sales assistant for B2B quoting in which a 35-billion-parameter model makes each decision and estimates its confidence, and a second model drafts replies under uncertainty. All prices, margins and options are computed by code rather than by the LLM. In 500 simulated episodes with 1,512 decisions, the salesperson had to decide only 19.5% of cases, 38% were resolved automatically with an accuracy of 0.894, matching a rule-based baseline, and minimum-margin violations fell from 4.53% to 2.61%. Zhao and Li (2024) proposed a framework that retrieves similar historical tender templates, fills their fields with interactive agents and queries a procurement knowledge base built with GraphRAG; on 1,406 medical-sector tender documents it scored 77.74 against 12.55 for the LLM without the framework. Both studies support reusing the organization's historical documents and keeping arithmetic out of the LLM.
 
 ## LLMs for product configuration and technical estimation
 
-Valerio et al. (2026) analysed LLM-based configuration of industrial products at Siemens and found that LLM-only configurators did not meet syntactic, semantic or manufacturability requirements. Among three neuro-symbolic strategies, hybrid inference, in which a rule engine constrains the LLM's output, was the most mature because it needs no retraining and guarantees validity by construction. Wu et al. (2025) introduced CEQuest, a benchmark for construction estimation, and showed that five current LLMs, including GPT-4.1 and Llama 3.3, still have substantial room for improvement and need domain-specific knowledge. In architectural design, Text2BIM uses four LLM agents and a rule-based checker that drives iterative corrections, reaching an average rule-compliance rate above 0.95 for most configurations (Du et al., 2024), and a domain-adapted 14-billion-parameter model fine-tuned with LoRA improved by 21% over its base model on BIM design tasks (Lin et al., 2025). The common lesson is that LLMs need either domain knowledge or explicit verification, and preferably both.
+Valerio et al. (2026) analyzed LLM-based configuration of industrial products at Siemens and found that LLM-only configurators did not meet syntactic, semantic or manufacturability requirements. Among three neuro-symbolic strategies, hybrid inference, in which a rule engine constrains the LLM's output, was the most mature because it needs no retraining and guarantees validity by construction. Wu et al. (2025) introduced CEQuest, a benchmark for construction estimation, and showed that five current LLMs, including GPT-4.1 and Llama 3.3, still have substantial room for improvement and need domain-specific knowledge. In architectural design, Text2BIM uses four LLM agents and a rule-based checker that drives iterative corrections, reaching an average rule-compliance rate above 0.95 for most configurations (Du et al., 2024), and a domain-adapted 14-billion-parameter model fine-tuned with LoRA improved by 21% over its base model on BIM design tasks (Lin et al., 2026). The common lesson is that LLMs need either domain knowledge or explicit verification, and preferably both.
 
 ## RAG over technical documentation
 
@@ -55,27 +57,27 @@ The optimal placement of cameras has been formulated as a coverage problem and s
 
 ## Productivity effects of generative AI
 
-In a field study with 5,172 customer-support agents, access to a generative AI assistant raised productivity by 15%, with larger gains for less experienced workers (Brynjolfsson et al., 2025). In a controlled experiment with professional writing tasks, ChatGPT reduced completion time by about 40% and raised quality by 18% (Noy and Zhang, 2023). These results motivate our time hypothesis, but they concern text-centred tasks; proposal preparation additionally requires correct technical choices and arithmetic.
+In a field study with 5,172 customer-support agents, access to a generative AI assistant raised productivity by 15%, with larger gains for less experienced workers (Brynjolfsson et al., 2025). In a controlled experiment with professional writing tasks, ChatGPT reduced completion time by about 40% and raised quality by 18% (Noy and Zhang, 2023). These results motivate our time hypothesis, but they concern text-centerd tasks; proposal preparation additionally requires correct technical choices and arithmetic.
 
 ## Research gap
 
-Table 1 summarises the closest studies. Prior work shows that (i) LLMs grounded in an organisation's historical documents produce better commercial and technical documents than an isolated LLM; (ii) LLMs are unreliable for pricing and compatibility, which should be delegated to code and rules; and (iii) generative AI can reduce the time of professional writing. No study has integrated these elements to generate technical-economic proposals for video surveillance, and no study has evaluated such an assistant in a small integrator in Peru or comparable emerging markets.
+Table 1 summarizes the closest studies. Prior work shows that (i) LLMs grounded in an organization's historical documents produce better commercial and technical documents than an isolated LLM; (ii) LLMs are unreliable for pricing and compatibility, which should be delegated to code and rules; and (iii) generative AI can reduce the time of professional writing. No study has integrated these elements to generate technical-economic proposals for video surveillance, and no study has evaluated such an assistant in a small integrator in Peru or comparable emerging markets.
 
-# Materials and Methods
+# Materials and methods
 
 ## Research design
 
-We follow the six activities of the Design Science Research Methodology (Peffers et al., 2007), summarised in Table 2. The artifact is the assistant; its utility is demonstrated on real cases (proposition P1) and evaluated experimentally against four hypotheses (Table 3). The success thresholds in Table 3 were set before data collection and are preliminary: [PENDING: adjust thresholds with the advisor after the baseline of the manual process is measured].
+We follow the six activities of the Design Science Research Methodology (Peffers et al., 2007), summarized in Table 2. The artifact is the assistant; its utility is demonstrated on real cases (proposition P1) and evaluated experimentally against four hypotheses (Table 3). The success thresholds in Table 3 were set before data collection and are preliminary: [PENDING: adjust thresholds with the advisor after the baseline of the manual process is measured].
 
 ## Case setting
 
-The case is a micro-enterprise that designs, sells and installs Hikvision video surveillance systems in the province of Urubamba, Cusco, Peru. Its projects range from small kits for homes and shops to hotels with wireless links and towers, condominiums with fibre-optic backbones, and a municipal system with pan-tilt-zoom (PTZ) nodes. The first author is the company's specialist and holds the Hikvision Certified Security Associate (HCSA-Security) certification. The company keeps more than thirty proposals issued between 2022 and 2026, together with supplier price lists for the same period, which form the assistant's knowledge base. [PENDING: baseline of the manual process: number of proposals per month, mean preparation time in hours, share of proposals that needed corrections, and conversion rate.]
+The case is a micro-enterprise that designs, sells and installs Hikvision video surveillance systems in the province of Urubamba, Cusco, Peru. Its projects range from small kits for homes and shops to hotels with wireless links and towers, condominiums with fiber-optic backbones, and a municipal system with pan-tilt-zoom (PTZ) nodes. The first author is the company's specialist and holds the Hikvision Certified Security Associate (HCSA-Security) certification. The company keeps more than thirty proposals issued between 2022 and 2026, together with supplier price lists for the same period, which form the assistant's knowledge base. [PENDING: baseline of the manual process: number of proposals per month, mean preparation time in hours, share of proposals that needed corrections, and conversion rate.]
 
 ## Artifact design
 
 ### Design requirements
 
-From the problem analysis we derived five design requirements: (DR1) accept a requirement written in Spanish natural language, with missing or ambiguous information; (DR2) ground every equipment choice in the integrator's catalogue and past proposals, and every price in a dated price list; (DR3) compute storage, bandwidth, PoE and amounts deterministically; (DR4) guarantee that the delivered configuration satisfies explicit compatibility rules; and (DR5) produce a proposal in the company's format that a specialist can review and edit before sending.
+From the problem analysis we derived five design requirements: (DR1) accept a requirement written in Spanish natural language, with missing or ambiguous information; (DR2) ground every equipment choice in the integrator's catalog and past proposals, and every price in a dated price list; (DR3) compute storage, bandwidth, PoE and amounts deterministically; (DR4) guarantee that the delivered configuration satisfies explicit compatibility rules; and (DR5) produce a proposal in the company's format that a specialist can review and edit before sending.
 
 ### Architecture
 
@@ -85,12 +87,12 @@ Figure 1 shows the architecture. It has six components.
 2. **Requirement parser (LLM).** The LLM converts the text into a structured specification validated against a JSON schema: sites, surveillance points, the purpose of each point expressed as a DORI level (detection, observation, recognition, identification; IEC 62676-4), indoor or outdoor conditions, recording hours per day, retention days, existing infrastructure and connectivity. When a mandatory field is missing, the parser either asks the user or applies a documented default and flags it in the proposal.
 3. **Design agent (LLM).** Following the ReAct pattern (Yao et al., 2023), the agent alternates reasoning steps with actions: it retrieves analogous past proposals and candidate products, proposes a draft BOM, calls the calculation tools and revises the draft when the validator reports violations, up to a fixed number of iterations.
 4. **Deterministic tools.** Functions compute storage, bandwidth, PoE budget, cable lengths and prices (Equations 1–4). The LLM never produces a number that appears in the quotation.
-5. **Rule validator.** A rule engine checks the draft against compatibility constraints: NVR channels and incoming bandwidth, number of disk bays and maximum capacity per bay, switch ports and PoE budget, the 90 m limit of a twisted-pair channel, the presence of mandatory accessories (disks, mounts, surge protection, UPS) and that every item exists in the catalogue with a valid price. Violations are returned to the agent as structured messages, implementing the hybrid neuro-symbolic inference recommended by Valerio et al. (2026).
+5. **Rule validator.** A rule engine checks the draft against compatibility constraints: NVR channels and incoming bandwidth, number of disk bays and maximum capacity per bay, switch ports and PoE budget, the 90 m limit of a twisted-pair channel, the presence of mandatory accessories (disks, mounts, surge protection, UPS) and that every item exists in the catalog with a valid price. Violations are returned to the agent as structured messages, implementing the hybrid neuro-symbolic inference recommended by Valerio et al. (2026).
 6. **Proposal generator.** A template produces the technical description, the BOM, the sizing calculations and the quotation in the company's format, with links to the retrieved sources. A specialist reviews it before it reaches the client.
 
 ### Knowledge base
 
-The knowledge base contains four collections: (a) product datasheets and the catalogue, one record per model with structured attributes (resolution, lens, bit rate, PoE class and consumption, NVR channels and bandwidth); (b) past proposals, segmented into requirement, design rationale, BOM and quotation; (c) price lists with the date from which each price is valid, so that a proposal is priced with the list in force on its date; and (d) design guides and a glossary of domain terms and model codes. Following Soman and Roychowdhury (2024) and An et al. (2024), structured records are indexed as short chunks, the glossary is indexed separately and the query is expanded with glossary terms before retrieval. [PENDING: embedding model, vector store, chunk size and top-k actually used.]
+The knowledge base contains four collections: (a) product datasheets and the catalog, one record per model with structured attributes (resolution, lens, bit rate, PoE class and consumption, NVR channels and bandwidth); (b) past proposals, segmented into requirement, design rationale, BOM and quotation; (c) price lists with the date from which each price is valid, so that a proposal is priced with the list in force on its date; and (d) design guides and a glossary of domain terms and model codes. Following Soman and Roychowdhury (2024) and An et al. (2024), structured records are indexed as short chunks, the glossary is indexed separately and the query is expanded with glossary terms before retrieval. [PENDING: embedding model, vector store, chunk size and top-k actually used.]
 
 ### Calculations
 
@@ -110,7 +112,7 @@ The quoted amount is
 
 $$A = \Big(\sum_{j} q_j \, u_j(t) + L + C\Big)(1 + m)(1 + \tau) \qquad (3)$$
 
-where $q_j$ is the quantity of item *j*, $u_j(t)$ its unit price in the list valid at date *t*, $L$ the labour cost (per installation point), $C$ the cabling and materials cost, $m$ the margin and $\tau$ the general sales tax (IGV, 18% in Peru). [PENDING: confirm with the company how margin and labour are actually applied, and adjust Equation 3.]
+where $q_j$ is the quantity of item *j*, $u_j(t)$ its unit price in the list valid at date *t*, $L$ the labor cost (per installation point), $C$ the cabling and materials cost, $m$ the margin and $\tau$ the general sales tax (IGV, 18% in Peru). [PENDING: confirm with the company how margin and labor are actually applied, and adjust Equation 3.]
 
 ## Evaluation
 
@@ -142,9 +144,9 @@ Preparation time is measured in a within-subject design: each participant prepar
 
 [PENDING: LLM and version, embedding model, vector store, orchestration framework, hardware, and the commit of the repository used in the experiments.] The source code is available in the project repository (see Data Availability Statement).
 
-## Ethics and data protection
+## Ethics statement
 
-Participation of staff is voluntary and based on informed consent. Historical proposals are anonymised before indexing, and no client data, original quotations or supplier price lists are published. [PENDING: confirm whether the university requires ethics committee approval for the user study.]
+The study involving human participants (technical and commercial staff of the integrator) will be conducted in accordance with local legislation and institutional requirements, and participants will provide written informed consent. [PENDING: name of the ethics committee and approval number, or the statement that ethical review was not required, according to the university's requirements.] Historical proposals are anonymized before indexing, and no client data, original quotations or supplier price lists are published.
 
 # Results
 
@@ -152,7 +154,7 @@ Participation of staff is voluntary and based on informed consent. Historical pr
 
 ## Demonstration of the artifact (P1)
 
-[PENDING: describe one or two anonymised end-to-end cases, from requirement text to proposal, and report completeness across all test cases.]
+[PENDING: describe one or two anonymized end-to-end cases, from requirement text to proposal, and report completeness across all test cases.]
 
 ## Preparation time (HE1)
 
@@ -184,7 +186,7 @@ The assistant is complementary to vendor tools. Placement on a floor plan remain
 
 ### Limitations and threats to validity
 
-The study is a single case in one company and one brand, with a small number of historical proposals, which limits generalisation. The first author is both the designer of the artifact and the reference specialist; double coding by a second technician mitigates but does not remove this bias. Approved amounts reflect commercial negotiation as well as design, so MAPE mixes both sources of variation. Reconstructed requirement texts may be cleaner than real requests. LLM outputs are not fully deterministic, and results depend on the model version. Prices change over time; the use of dated price lists controls this within the study but not in later use. [PENDING: add any limitation observed during the experiment.]
+The study is a single case in one company and one brand, with a small number of historical proposals, which limits generalization. The first author is both the designer of the artifact and the reference specialist; double coding by a second technician mitigates but does not remove this bias. Approved amounts reflect commercial negotiation as well as design, so MAPE mixes both sources of variation. Reconstructed requirement texts may be cleaner than real requests. LLM outputs are not fully deterministic, and results depend on the model version. Prices change over time; the use of dated price lists controls this within the study but not in later use. [PENDING: add any limitation observed during the experiment.]
 
 # Conclusion
 
@@ -192,23 +194,23 @@ The study is a single case in one company and one brand, with a small number of 
 
 # Conflict of Interest
 
-RQC works as the specialist of the integrator in which the artifact was evaluated. [PENDING: state his exact relationship with the company (owner, partner or employee).] The remaining author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. Hikvision had no role in the study.
+RQC owns the security integrator in which the assistant is evaluated and acts as its reference specialist. [PENDING: confirm the exact relationship with the company.] The remaining author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. Hikvision had no role in the study.
 
 # Author Contributions
 
-RQC: conceptualisation, data curation, software, investigation, formal analysis, writing (original draft). LABR: supervision, methodology, writing (review and editing). [PENDING: confirm with the advisor.]
+RQC: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Visualization, Writing – original draft. LABR: Methodology, Supervision, Validation, Writing – review & editing. Both authors agree to be accountable for the content of the work.
 
 # Funding
 
-[PENDING: state the funding source or "The author(s) declare that no financial support was received for the research, authorship, and/or publication of this article."]
+[PENDING: confirm.] The authors declare that no financial support was received for the research, authorship, and/or publication of this article.
 
 # Acknowledgments
 
 [PENDING: staff who took part in the evaluation and the second evaluator.]
 
-# Data Availability Statement
+# Generative AI Statement
 
-The source code of the assistant, the calculation tools, the validation rules and the evaluation scripts are available at https://github.com/RitchieIA/tesis-asistente-llm-rag. The historical proposals and price lists cannot be shared because they contain confidential commercial information of the company and its clients. [PENDING: decide whether an anonymised or synthetic set of requirement texts and reference BOMs will be released.]
+The authors declare that generative AI was used in the preparation of this manuscript. Claude Opus 5.5 (Anthropic, https://claude.ai) was used to draft and edit the text of the manuscript from the authors' thesis project and to generate Figure 1 from the authors' description of the architecture. The authors reviewed, edited and take full responsibility for the content. The large language model used inside the evaluated assistant is described in Section 3.5.
 
 # References
 
@@ -238,9 +240,9 @@ Kumar, Y., Bollapragada, R., and Leibowicz, B. D. (2024). Efficient mathematical
 
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., et al. (2020). "Retrieval-augmented generation for knowledge-intensive NLP tasks," in *Advances in Neural Information Processing Systems 33*, 9459–9474.
 
-Lin, J.-R., Cai, Y.-H., Ni, X.-R., Zhou, S., and Pan, P. (2025). Developing large language model for BIM-based design with domain-specific benchmark and dataset. *arXiv* 2602.20812. [PENDING: verify year and identifier.]
+Lin, J.-R., Cai, Y.-H., Ni, X.-R., Zhou, S., and Pan, P. (2026). Qwen-BIM: developing large language model for BIM-based design with domain-specific benchmark and dataset. *arXiv* 2602.20812. doi: 10.48550/arXiv.2602.20812
 
-Liu, Y., and Du, X. (2026). LoMASA: a local multi-agent sales assistant with confidence-gated delegation for B2B quoting. *arXiv* 2611.11234. [PENDING: verify identifier.]
+Liu, Y., and Du, X. (2026). LoMASA: a local multi-agent sales assistant with confidence-gated delegation for B2B quoting. *arXiv* 2611.11234. doi: 10.48550/arXiv.2611.11234
 
 Noy, S., and Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. *Science* 381, 187–192. doi: 10.1126/science.adh2586
 
@@ -250,7 +252,7 @@ Soman, S., and Roychowdhury, S. (2024). Observations on building RAG systems for
 
 Sullivan, G. J., Ohm, J.-R., Han, W.-J., and Wiegand, T. (2012). Overview of the High Efficiency Video Coding (HEVC) standard. *IEEE Trans. Circuits Syst. Video Technol.* 22, 1649–1668. doi: 10.1109/TCSVT.2012.2221191
 
-Valerio, D., Kogler, P., Bischof, S., Hubauer, T., and Rangwala, H. (2026). Neuro-symbolic AI for industrial configuration. *Proc. Mach. Learn. Res.* 284. [PENDING: verify identifier arXiv 2609.29947 and pages.]
+Valerio, D., Kogler, P., Bischof, S., Hubauer, T., and Rangwala, H. (2026). Neuro-symbolic AI for industrial configuration. *arXiv* 2609.29947. doi: 10.48550/arXiv.2609.29947
 
 Wu, Y., Wang, L., and Liu, R. (2025). CEQuest: benchmarking large language models for construction estimation. *arXiv* 2508.16081. doi: 10.48550/arXiv.2508.16081
 
@@ -258,7 +260,15 @@ Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., et al. (2023). "
 
 Zhao, Y., and Li, D. (2024). A large language model-based framework for semi-structured tender document retrieval-augmented generation. *arXiv* 2410.09077. doi: 10.48550/arXiv.2410.09077
 
-# Figure Captions
+# Supplementary Material
+
+[PENDING: the prompts of the assistant, the validation rules and the anonymized test requirements will be provided as Supplementary Material, using the Frontiers Supplementary Material template.]
+
+# Data Availability Statement
+
+The source code of the assistant, the calculation tools, the validation rules and the evaluation scripts are available in GitHub at https://github.com/RitchieIA/tesis-asistente-llm-rag. The historical proposals and price lists analyzed in this study cannot be shared because they contain confidential commercial information of the company and its clients. [PENDING: decide whether an anonymized or synthetic set of requirement texts and reference bills of materials will be released.]
+
+# Figure Legends
 
 **Figure 1.** Architecture of the assistant. Blue: neural components (LLM); green: symbolic and deterministic components; yellow: the integrator's knowledge base, from which the parser retrieves domain terms and the design agent retrieves analogous cases and products; grey: input and output. The rule validator returns violations to the design agent until the configuration is valid; a specialist reviews the proposal before it is sent.
 
@@ -276,7 +286,7 @@ Zhao, Y., and Li, D. (2024). A large language model-based framework for semi-str
 | Soman and Roychowdhury (2024) | Technical documents | RAG | Chunking experiments | Knowledge base design |
 | An et al. (2024) | Industrial knowledge | Agentic RAG with jargon dictionary | 6 domains | Domain glossary |
 | Hörster and Lienhart (2006); Kumar et al. (2024) | Video surveillance | Integer programming; max. coverage | Numerical experiments | Camera placement (out of scope) |
-| Hikvision (2026) | Video surveillance | Floor-plan designer with quotation | Commercial tool | Starts from a plan; one catalogue |
+| Hikvision (2026) | Video surveillance | Floor-plan designer with quotation | Commercial tool | Starts from a plan; one catalog |
 | This study | Video surveillance proposals | LLM + RAG + tools + rules | ≥30 real proposals | Requirement → complete local proposal |
 
 **Table 2.** Design Science Research activities (Peffers et al., 2007) in this study.
@@ -296,7 +306,7 @@ Zhao, Y., and Li, D. (2024). A large language model-based framework for semi-str
 |---|---|---|
 | P1 | The architecture produces complete proposals from the client's requirement | BOM, calculations and quotation in 100% of test cases |
 | HE1 | The assistant significantly reduces mean preparation time | Reduction ≥ 50% (*p* < 0.05) |
-| HE2 | The generated BOM is highly accurate relative to the specialist's, and C3 outperforms C1 | Item-level F1 ≥ 0.85; significant difference in favour of C3 (*p* < 0.05) |
+| HE2 | The generated BOM is highly accurate relative to the specialist's, and C3 outperforms C1 | Item-level F1 ≥ 0.85; significant difference in favor of C3 (*p* < 0.05) |
 | HE3 | The quoted amount approximates the approved amount | MAPE < 10% |
 | HE4 | Technical and commercial staff accept the assistant | Mean ≥ 4 out of 5 in perceived usefulness and ease of use |
 
