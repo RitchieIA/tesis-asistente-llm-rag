@@ -33,7 +33,7 @@ Un asistente basado en un modelo de lenguaje (LLM) con recuperación aumentada (
 |---|---|
 | [`docs/Proyecto_de_tesis_UNMSM_asistente_LLM_RAG.docx`](docs/Proyecto_de_tesis_UNMSM_asistente_LLM_RAG.docx) | Proyecto de tesis (Cap. I Planteamiento, Cap. II Marco teórico, referencias), formato UNMSM |
 | [`docs/Guion_exposicion_asistente_LLM_RAG.md`](docs/Guion_exposicion_asistente_LLM_RAG.md) | Guion de la exposición (6 diapositivas) |
-| [`paper/`](paper/) | Borrador del artículo derivado (plantilla Frontiers, en inglés); resultados pendientes |
+| [`paper/`](paper/) | Borrador del artículo derivado (español, IMRyD, APA 7); resultados pendientes |
 
 ## Estado
 
